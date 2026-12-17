@@ -1,9 +1,25 @@
+
 {
   "name": "CloudPC Free",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
   },
-  "forwardPorts": [6080],
-  "hostRequirements": {"cpus": 4}
+  "forwardPorts": [6080, 5901],
+  "portsAttributes": {
+    "6080": {
+      "label": "Ubuntu Desktop",
+      "onAutoForward": "openBrowser"
+    },
+    "5901": {
+      "label": "VNC Server"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4
+  }
 }
